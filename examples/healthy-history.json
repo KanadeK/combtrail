@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "apiary": "Ridge Apiary",
+  "inspection_due_days": 10,
+  "locations": [
+    {
+      "id": "HIVE-A",
+      "name": "Ridge Hive A",
+      "kind": "hive",
+      "boxes": [
+        {"id": "BROOD-A", "name": "Brood Box", "slots": 4},
+        {"id": "HONEY-A", "name": "Honey Super", "slots": 3}
+      ]
+    },
+    {
+      "id": "HIVE-B",
+      "name": "Ridge Hive B",
+      "kind": "hive",
+      "boxes": [
+        {"id": "BROOD-B", "name": "Brood Box", "slots": 4}
+      ]
+    },
+    {
+      "id": "STORE",
+      "name": "Dry Frame Store",
+      "kind": "storage",
+      "boxes": [
+        {"id": "RACK-1", "name": "Rack One", "slots": 3}
+      ]
+    }
+  ],
+  "initial_frames": [
+    {
+      "id": "F-A01",
+      "label": "Blue 01",
+      "position": {"location": "HIVE-A", "box": "BROOD-A", "slot": 1}
+    },
+    {
+      "id": "F-A02",
+      "label": "Blue 02",
+      "position": {"location": "HIVE-A", "box": "BROOD-A", "slot": 2}
+    },
+    {
+      "id": "F-OLD",
+      "label": "Old comb",
+      "position": {"location": "HIVE-A", "box": "BROOD-A", "slot": 3}
+    }
+  ],
+  "events": [
+    {
+      "id": "E-001",
+      "at": "2026-01-01T09:00:00Z",
+      "type": "inspect",
+      "frame_id": "F-A01",
+      "at_location": {"location": "HIVE-A", "box": "BROOD-A", "slot": 1},
+      "note": "Record reviewed before split"
+    },
+    {
+      "id": "E-002",
+      "at": "2026-01-02T09:00:00Z",
+      "type": "move",
+      "frame_id": "F-A02",
+      "from": {"location": "HIVE-A", "box": "BROOD-A", "slot": 2},
+      "to": {"location": "HIVE-B", "box": "BROOD-B", "slot": 1}
+    },
+    {
+      "id": "E-003",
+      "at": "2026-01-03T09:00:00Z",
+      "type": "introduce",
+      "frame_id": "F-N01",
+      "label": "Green 01",
+      "to": {"location": "HIVE-A", "box": "BROOD-A", "slot": 2}
+    },
+    {
+      "id": "E-004",
+      "at": "2026-01-04T09:00:00Z",
+      "type": "move",
+      "frame_id": "F-A01",
+      "from": {"location": "HIVE-A", "box": "BROOD-A", "slot": 1},
+      "to": {"location": "STORE", "box": "RACK-1", "slot": 1}
+    },
+    {
+      "id": "E-005",
+      "at": "2026-01-05T09:00:00Z",
+      "type": "retire",
+      "frame_id": "F-OLD",
+      "from": {"location": "HIVE-A", "box": "BROOD-A", "slot": 3},
+      "reason": "Comb removed from service"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Task 1: Repository and contract
 
-- [ ] Spec, idea brief, research, plan, contributor rules, packaging metadata, and initial fixtures exist.
+- [x] Spec, idea brief, research, plan, contributor rules, packaging metadata, and initial fixtures exist.
 - Verify: `git diff --check` and manual spec checklist.
 - Files: repository/docs/config only.
 
@@ -36,8 +36,8 @@
 
 ## Task 6: End-to-end examples
 
-- [ ] Healthy, contradiction, and invalid examples traverse real code paths.
-- [ ] Acceptance script verifies artifacts and expected failure exits.
+- [x] Healthy, contradiction, and invalid examples traverse real code paths.
+- [x] Acceptance script verifies artifacts and expected failure exits.
 - Verify: `uv run python examples/run_examples.py`.
 - Files: examples and acceptance script.
 

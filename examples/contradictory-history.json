@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "apiary": "Contradiction Example",
+  "inspection_due_days": 14,
+  "locations": [
+    {
+      "id": "HIVE-A",
+      "name": "Hive A",
+      "kind": "hive",
+      "boxes": [{"id": "BROOD-A", "name": "Brood", "slots": 2}]
+    },
+    {
+      "id": "STORE",
+      "name": "Store",
+      "kind": "storage",
+      "boxes": [{"id": "RACK-1", "name": "Rack", "slots": 2}]
+    }
+  ],
+  "initial_frames": [
+    {
+      "id": "F-001",
+      "position": {"location": "HIVE-A", "box": "BROOD-A", "slot": 1}
+    }
+  ],
+  "events": [
+    {
+      "id": "E-001",
+      "at": "2026-01-01T09:00:00Z",
+      "type": "move",
+      "frame_id": "F-001",
+      "from": {"location": "HIVE-A", "box": "BROOD-A", "slot": 2},
+      "to": {"location": "STORE", "box": "RACK-1", "slot": 1}
+    }
+  ]
+}
