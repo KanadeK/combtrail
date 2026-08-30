@@ -5,10 +5,11 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GENERATED_DIRECTORIES = (ROOT / "dist", ROOT / "build", ROOT / ".release-gate")
+GENERATED_DIRECTORIES = (ROOT / "dist", ROOT / "build")
 
 
 def run(*command: str) -> None:
@@ -20,35 +21,35 @@ def main() -> int:
     for directory in GENERATED_DIRECTORIES:
         if directory.exists():
             shutil.rmtree(directory)
-    (ROOT / ".release-gate").mkdir()
 
     run("uv", "sync", "--frozen", "--extra", "dev")
     run("uv", "run", "ruff", "check", ".")
     run("uv", "run", "ruff", "format", "--check", ".")
     run("uv", "run", "mypy", "src", "tests", "examples/run_examples.py", "scripts")
-    run(
-        "uv",
-        "run",
-        "pytest",
-        "--cov=combtrail",
-        "--cov-branch",
-        "--cov-report=term-missing",
-        "--cov-fail-under=90",
-        "--basetemp",
-        ".release-gate/pytest",
-        "-p",
-        "no:cacheprovider",
-    )
-    run(
-        "uv",
-        "run",
-        "pip-audit",
-        "--skip-editable",
-        "--progress-spinner",
-        "off",
-        "--cache-dir",
-        ".release-gate/pip-audit-cache",
-    )
+    with tempfile.TemporaryDirectory(prefix="combtrail-release-gate-") as temporary:
+        run(
+            "uv",
+            "run",
+            "pytest",
+            "--cov=combtrail",
+            "--cov-branch",
+            "--cov-report=term-missing",
+            "--cov-fail-under=90",
+            "--basetemp",
+            str(Path(temporary) / "pytest"),
+            "-p",
+            "no:cacheprovider",
+        )
+        run(
+            "uv",
+            "run",
+            "pip-audit",
+            "--skip-editable",
+            "--progress-spinner",
+            "off",
+            "--cache-dir",
+            str(Path(temporary) / "pip-audit-cache"),
+        )
     run("uv", "run", "python", "examples/run_examples.py")
     run("uv", "run", "python", "-m", "build", "--outdir", "dist")
     run("uv", "run", "python", "scripts/prepare_release_assets.py")

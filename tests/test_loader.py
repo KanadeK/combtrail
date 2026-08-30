@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from combtrail.loader import MAX_INPUT_BYTES, InputError, load_history
-from combtrail.model import InspectEvent, MoveEvent
+from combtrail.model import InspectEvent, IntroduceEvent, MoveEvent, RetireEvent
 
 
 def valid_document() -> dict[str, Any]:
@@ -53,6 +53,22 @@ def valid_document() -> dict[str, Any]:
                 "from": {"location": "hive-a", "box": "brood", "slot": 1},
                 "to": {"location": "store", "box": "rack", "slot": 2},
             },
+            {
+                "id": "E-003",
+                "at": "2026-08-03T09:00:00Z",
+                "type": "introduce",
+                "frame_id": "F-002",
+                "label": "Green 2",
+                "to": {"location": "hive-a", "box": "brood", "slot": 2},
+            },
+            {
+                "id": "E-004",
+                "at": "2026-08-04T09:00:00Z",
+                "type": "retire",
+                "frame_id": "F-002",
+                "from": {"location": "hive-a", "box": "brood", "slot": 2},
+                "reason": "Removed from service",
+            },
         ],
     }
 
@@ -72,6 +88,8 @@ def test_load_history_returns_typed_events(tmp_path: Path) -> None:
     assert history.initial_frames[0].position.slot == 1
     assert isinstance(history.events[0], InspectEvent)
     assert isinstance(history.events[1], MoveEvent)
+    assert isinstance(history.events[2], IntroduceEvent)
+    assert isinstance(history.events[3], RetireEvent)
     assert history.events[0].at.isoformat() == "2026-08-01T09:00:00+00:00"
 
 
@@ -94,6 +112,26 @@ def test_load_history_returns_typed_events(tmp_path: Path) -> None:
         (
             lambda doc: doc["events"][0].update({"surprise": "x"}),
             "events[0] has unknown field: surprise",
+        ),
+        (
+            lambda doc: doc.update({"schema_version": "2.0"}),
+            "schema_version must be 1.0",
+        ),
+        (
+            lambda doc: doc.update({"apiary": ""}),
+            "apiary must contain between 1 and 120 characters",
+        ),
+        (
+            lambda doc: doc["locations"][0].update({"kind": "garage"}),
+            "locations[0].kind must be hive or storage",
+        ),
+        (
+            lambda doc: doc["events"][0].update({"note": 7}),
+            "events[0].note must be a string",
+        ),
+        (
+            lambda doc: doc["events"][0].update({"type": "unknown"}),
+            "events[0].type must be introduce, move, inspect, or retire",
         ),
     ],
 )
@@ -131,3 +169,11 @@ def test_load_history_reports_malformed_json_and_missing_file(tmp_path: Path) ->
         load_history(malformed)
     with pytest.raises(InputError, match="cannot read input"):
         load_history(tmp_path / "missing.json")
+
+
+def test_load_history_rejects_non_utf8_input(tmp_path: Path) -> None:
+    path = tmp_path / "non-utf8.json"
+    path.write_bytes(b"\xff")
+
+    with pytest.raises(InputError, match="input must be UTF-8"):
+        load_history(path)
