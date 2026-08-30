@@ -15,8 +15,8 @@
 
 ## Task 3: Replay engine
 
-- [ ] RED tests cover introduce, move, inspect, retire, due state, as-of cutoff, and contradictions.
-- [ ] GREEN engine preserves last proven state and returns deterministic diagnostics.
+- [x] RED tests cover introduce, move, inspect, retire, due state, as-of cutoff, and contradictions.
+- [x] GREEN engine preserves last proven state and returns deterministic diagnostics.
 - Verify: `uv run pytest tests/test_replay.py -q`.
 - Files: replay tests and module.
 
