@@ -22,8 +22,8 @@
 
 ## Task 4: Safe deterministic outputs
 
-- [ ] RED tests cover artifact names, ordering, determinism, markup escaping, formula safety, and clean output rules.
-- [ ] GREEN renderers produce the five specified artifacts.
+- [x] RED tests cover artifact names, ordering, determinism, markup escaping, formula safety, and clean output rules.
+- [x] GREEN renderers produce the five specified artifacts.
 - Verify: `uv run pytest tests/test_render.py -q`.
 - Files: render tests and modules.
 
