@@ -43,14 +43,14 @@
 
 ## Task 7: Documentation
 
-- [ ] README, guide, troubleshooting, security, contributing, changelog, ADR, and release notes match behavior.
+- [x] README, guide, troubleshooting, security, contributing, changelog, ADR, and release notes match behavior.
 - Verify: documented commands are exercised by the release gate.
 - Files: Markdown documents only.
 
 ## Task 8: CI and packaging
 
-- [ ] Full gate runs lint, format, strict types, >=90% branch coverage, build, audit, examples, archive inspection, clean wheel, and zipapp smoke.
-- [ ] CI covers Windows/Python 3.11 and Linux/Python 3.14; tag workflow creates promised release assets.
+- [x] Full gate runs lint, format, strict types, >=90% branch coverage, build, audit, examples, archive inspection, clean wheel, and zipapp smoke.
+- [x] CI covers Windows/Python 3.11 and Linux/Python 3.14; tag workflow creates promised release assets.
 - Verify: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/release-gate.ps1`.
 - Files: scripts, workflows, lockfile.
 

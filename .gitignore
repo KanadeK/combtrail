@@ -1,5 +1,7 @@
 .venv/
 .uv-cache/
+.release-gate/
+.pip-audit-cache/
 .pytest-run-*/
 .pytest-tmp/
 .mypy_cache/
@@ -15,4 +17,3 @@ __pycache__/
 .env.*
 *.pem
 *.key
-
