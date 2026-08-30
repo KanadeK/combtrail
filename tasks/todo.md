@@ -8,8 +8,8 @@
 
 ## Task 2: Strict typed loader
 
-- [ ] RED tests reject invalid roots, keys, IDs, positions, timestamps, limits, and event variants.
-- [ ] GREEN loader returns typed history and boundary errors with stable paths.
+- [x] RED tests reject invalid roots, keys, IDs, positions, timestamps, limits, and event variants.
+- [x] GREEN loader returns typed history and boundary errors with stable paths.
 - Verify: `uv run pytest tests/test_loader.py -q`.
 - Files: loader/model tests and modules.
 
@@ -66,4 +66,3 @@
 - [ ] Gmail self-notice is sent only after every remote gate passes.
 - Verify: public API/CLI evidence and Gmail sent response.
 - Files: no uncommitted local changes.
-
