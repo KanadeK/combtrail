@@ -29,8 +29,8 @@
 
 ## Task 5: CLI behavior
 
-- [ ] RED tests cover check/build/version and exit codes 0/1/2/3.
-- [ ] GREEN CLI leaves no generated output on replay or input failure.
+- [x] RED tests cover check/build/version and exit codes 0/1/2/3.
+- [x] GREEN CLI leaves no generated output on replay or input failure.
 - Verify: `uv run pytest tests/test_cli.py -q`.
 - Files: CLI tests/module and package entrypoints.
 

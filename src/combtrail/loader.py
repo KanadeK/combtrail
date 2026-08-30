@@ -304,3 +304,9 @@ def load_history(path: Path) -> History:
             f"input is not valid JSON: line {error.lineno}, column {error.colno}"
         ) from error
     return _parse(document)
+
+
+def parse_timestamp(value: str, path: str = "timestamp") -> datetime:
+    """Validate one public RFC 3339 UTC timestamp argument."""
+
+    return _timestamp(value, path)

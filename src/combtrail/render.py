@@ -31,6 +31,10 @@ class ArtifactError(RuntimeError):
     """Raised when evidence cannot be rendered or placed safely."""
 
 
+class ArtifactInvariantError(ArtifactError):
+    """Raised when an internal renderer promise is broken."""
+
+
 def _timestamp(value: datetime | None) -> str:
     if value is None:
         return ""
@@ -317,7 +321,7 @@ def render_artifacts(result: ReplayResult) -> dict[str, str]:
         "report.html": _report_html(result, layout),
     }
     if tuple(artifacts) != ARTIFACT_NAMES or any(not content for content in artifacts.values()):
-        raise ArtifactError("generated artifact invariant failed")
+        raise ArtifactInvariantError("generated artifact invariant failed")
     return artifacts
 
 
