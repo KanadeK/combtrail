@@ -62,7 +62,7 @@
 
 ## Task 10: Public release and notification
 
-- [ ] Intended author only; clean worktree; public main/tag CI; annotated tag; non-draft release; all assets/checksums; anonymous clean install; public contributors verified.
-- [ ] Gmail self-notice is sent only after every remote gate passes.
+- [x] Intended author only; clean worktree; public main/tag CI; annotated tag; non-draft release; all assets/checksums; anonymous clean install; public contributors verified.
+- [x] Gmail self-notice is sent only after every remote gate passes.
 - Verify: public API/CLI evidence and Gmail sent response.
 - Files: no uncommitted local changes.
