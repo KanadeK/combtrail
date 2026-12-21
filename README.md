@@ -3,7 +3,7 @@
 [![CI](https://github.com/KanadeK/combtrail/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/combtrail/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/combtrail)](https://github.com/KanadeK/combtrail/releases)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2f7d32)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 CombTrail is an offline audit compiler for labelled beekeeping frames. Give it a reviewed JSON event history and it proves where every frame is now, preserves accepted lineage, identifies records due for review, and refuses to build a report when the history contradicts itself.
 
